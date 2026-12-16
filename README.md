@@ -103,8 +103,8 @@ If the SMTP test reports ports blocked, open outbound 465/587 on the VPS or move
 
 ## Authentication
 
-- **Sign up** (`/signup`) — email + password (8+ characters). Redirects to **Billing** to choose a plan.
-- **Login** (`/login`) / **Logout** (sidebar).
+- **Sign up** (`/signup`) — email + password (8+ characters). Redirects to **Billing** to choose a plan. Plan pages also accept email signup, or Google when OAuth is configured.
+- **Login** (`/login`) — email + password, or Google. **Logout** is in the sidebar.
 - Sessions use a signed HTTP-only cookie; set `SESSION_SECRET` in production (if unset, a random dev secret is generated and sessions reset on restart).
 - **Settings** (`/settings`) — change password, per-user `BASE_URL`, connect Gmail (OAuth), send limits. Available without an active subscription.
 - **Billing** (`/settings/billing`) — Whop checkout and subscription status. Required for dashboard, campaigns, contacts, sends, and workflows.

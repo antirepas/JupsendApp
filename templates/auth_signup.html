@@ -13,23 +13,27 @@
         </div>
     </div>
     <h2 class="text-lg font-semibold text-charcoal mb-1">Create account</h2>
-    <p class="text-gray-500 text-sm mb-6">Your contacts, campaigns, and Gmail connection in one place.</p>
+    <p class="text-gray-500 text-sm mb-6">Email and password. You’ll pick a plan on the next step.</p>
     {{if .error}}<div class="alert-error mb-4">{{.error}}</div>{{end}}
     <form method="POST" action="/signup" class="space-y-4">
+        {{if .plan}}<input type="hidden" name="plan" value="{{.plan}}">{{end}}
         <div>
             <label class="form-label">Email</label>
-            <input type="email" name="email" class="form-input" required autofocus>
+            <input type="email" name="email" class="form-input" required autofocus autocomplete="email">
         </div>
         <div>
             <label class="form-label">Password</label>
-            <input type="password" name="password" class="form-input" required minlength="8">
+            <input type="password" name="password" class="form-input" required minlength="8" autocomplete="new-password">
         </div>
         <div>
             <label class="form-label">Confirm password</label>
-            <input type="password" name="confirm_password" class="form-input" required minlength="8">
+            <input type="password" name="confirm_password" class="form-input" required minlength="8" autocomplete="new-password">
         </div>
         <button type="submit" class="btn-primary w-full justify-center">Create account</button>
     </form>
+    {{if .googleConfigured}}
+    <p class="text-sm text-gray-500 mt-4 text-center">Prefer Google? <a href="/signup/starter" class="text-brand-600 font-medium">Choose a plan</a> and continue with Google.</p>
+    {{end}}
     <p class="text-sm text-gray-500 mt-6 text-center">Already have an account? <a href="/login" class="text-brand-600 font-medium">Sign in</a></p>
 </div>
 </div>

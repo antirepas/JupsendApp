@@ -91,6 +91,7 @@ func RegisterRoutes(server *gin.Engine) {
 	server.GET("/healthz", Healthz)
 
 	server.GET("/login", RedirectIfAuthed(), LoginPage)
+	server.POST("/login", RedirectIfAuthed(), LoginSubmit)
 	server.GET("/signup", RedirectIfAuthed(), SignupPage)
 	server.POST("/signup", RedirectIfAuthed(), SignupSubmit)
 	server.POST("/logout", Logout)

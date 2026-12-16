@@ -46,12 +46,22 @@
         </ul>
       </div>
 
-      <div class="border-t pt-4">
+      <div class="border-t pt-4 space-y-4">
+        <form method="POST" action="/signup" class="space-y-3">
+          <input type="hidden" name="plan" value="{{.plan}}">
+          <p class="text-sm font-medium text-charcoal">Create an account</p>
+          <input type="email" name="email" class="form-input" required autocomplete="email" placeholder="Email">
+          <input type="password" name="password" class="form-input" required minlength="8" autocomplete="new-password" placeholder="Password (8+ characters)">
+          <input type="password" name="confirm_password" class="form-input" required minlength="8" autocomplete="new-password" placeholder="Confirm password">
+          <button type="submit" class="btn-primary w-full justify-center">Create account</button>
+        </form>
+        {{if .googleConfigured}}
         <form method="GET" action="/auth/google/start">
           <input type="hidden" name="plan" value="{{.plan}}">
-          <button type="submit" class="btn-primary w-full justify-center">Continue with Google</button>
+          <button type="submit" class="btn-secondary w-full justify-center">Continue with Google</button>
         </form>
-        <p class="text-xs text-gray-500 mt-3">
+        {{end}}
+        <p class="text-xs text-gray-500">
           You’ll complete Whop checkout; the app unlocks after payment confirms.
         </p>
         <p class="text-xs text-gray-500 mt-2">

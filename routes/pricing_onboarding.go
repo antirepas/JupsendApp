@@ -54,7 +54,8 @@ func SignupPlanPage(c *gin.Context) {
 		"includedDomains":   spec.IncludedDomains,
 		"includedMailboxes": spec.IncludedMailboxes,
 		"paid":              true,
-		"stripeLikeNote":    "Whop checkout unlocks the app after Google sign-in.",
+		"googleConfigured":  googleoauth.IsConfigured(),
+		"stripeLikeNote":    "Whop checkout unlocks the app after you create an account.",
 	})
 }
 
